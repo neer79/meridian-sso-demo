@@ -1,0 +1,4 @@
+@page "/connect/endsession"
+@model IdentityHost.Pages.EndSessionModel
+@{ ViewData["Title"] = "End sign-in"; }
+<section class="card identity-home"><div class="eyebrow">MERIDIAN IDENTITY</div><h1>End your Meridian session?</h1><p>You’ll need your password the next time an app requests a new sign-in. Other apps with an existing local session stay signed in until they expire or you sign out there.</p><form method="post" action="@($"{Request.Path}{Request.QueryString}")">@Html.AntiForgeryToken()<button class="button primary" type="submit">Confirm sign out</button></form></section>

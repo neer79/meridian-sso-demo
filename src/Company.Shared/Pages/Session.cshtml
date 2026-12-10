@@ -1,0 +1,8 @@
+@page
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@using Company.Shared
+@inject Brand Brand
+@{ ViewData["Title"] = "Your session"; }
+<div class="eyebrow">IDENTITY & ACCESS</div><h1>Your session</h1><p class="lead">The same person, recognized independently by each company.</p>
+<section class="card"><h2>Signed in as @User.Identity?.Name</h2><dl class="details"><dt>Email</dt><dd>@User.FindFirst("email")?.Value</dd><dt>Identity issuer</dt><dd>http://localhost:5100/</dd><dt>Stable subject</dt><dd><code>@User.FindFirst("sub")?.Value</code></dd><dt>Application client</dt><dd><code>@Brand.ClientId</code></dd><dt>Application session</dt><dd>30 minutes · separate encrypted cookie</dd></dl><p>The issuer and subject identify your account. An email address is a profile field, never an account-linking key.</p></section>
+<section class="card"><h2>Choose how to sign out</h2><div class="logout-options"><div><h3>Leave this workspace</h3><p>Clears this app’s session. Meridian can sign you back in without a password.</p><form method="post" action="/account/logout">@Html.AntiForgeryToken()<button class="button secondary" type="submit">Sign out of @Brand.Name</button></form></div><div><h3>End Meridian sign-in</h3><p>Clears this app and the central sign-in session. Other app sessions last until their own expiry or sign-out.</p><form method="post" action="/account/end-sso">@Html.AntiForgeryToken()<button class="button secondary" type="submit">End SSO session</button></form></div></div></section>

@@ -1,0 +1,12 @@
+@page
+@using Company.Shared
+@inject Brand Brand
+@{ ViewData["Title"] = "Welcome"; }
+<div class="welcome-grid">
+    <section class="welcome-copy"><div class="eyebrow">CONNECTED COMPANIES</div><h1>Your work.<br />One way in.</h1><p class="lead">Welcome to @Brand.Name @Brand.Area. Sign in with your Meridian identity to access your workspace.</p><div class="feature-line"><span class="check">✓</span><div><strong>Already signed in to @Brand.OtherName?</strong><p>Continue without entering your password again.</p></div></div><div class="feature-line"><span class="check">✓</span><div><strong>Your company data stays here.</strong><p>Only your identity travels between workspaces.</p></div></div></section>
+    <section class="card login-card"><div class="brand-icon large">@Brand.Initial</div><h2>Welcome to @Brand.Name</h2><p>Use your shared company account.</p>
+    @if (Request.Query.ContainsKey("error")) {<div class="notice error" role="alert">Sign-in could not be completed. Please try again.</div>}
+    @if (Request.Query.ContainsKey("signedOut")) {<div class="notice" role="status">Signed out of @Brand.Name. Your Meridian session is still active.</div>}
+    @if (Request.Query.ContainsKey("ssoEnded")) {<div class="notice" role="status">Meridian sign-in ended. Existing sessions in other apps expire independently.</div>}
+    <a class="button primary wide" href="/account/login">Continue with Meridian</a><div class="login-note">You’ll sign in securely at Meridian Identity.<br />No password is stored by @Brand.Name.</div><div class="mini-brand">M <span>MERIDIAN IDENTITY</span></div></section>
+</div>

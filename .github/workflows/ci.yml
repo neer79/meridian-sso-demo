@@ -1,0 +1,37 @@
+name: Build and integration tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: .NET 10 / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore and audit packages
+        run: dotnet restore MeridianSso.sln --locked-mode
+      - name: Build
+        run: dotnet build MeridianSso.sln --configuration Release --no-restore
+      - name: Test real SSO flows and isolation
+        run: dotnet test MeridianSso.sln --configuration Release --no-build --logger "trx;LogFileName=integration.trx"
+      - name: Report vulnerable dependencies
+        run: dotnet list MeridianSso.sln package --vulnerable --include-transitive
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: integration-results-${{ matrix.os }}
+          path: '**/TestResults/*.trx'
+          retention-days: 14

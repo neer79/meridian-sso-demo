@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1060" role="img" aria-labelledby="title desc">
+<title id="title">Meridian: shared identity, independent applications</title><desc id="desc">A browser signs in to a central OpenIddict identity provider. Atlas and Beacon are separate confidential OpenID Connect clients with independent cookies, encryption keys, and SQLite databases. Each client exchanges its own authorization code using PKCE. No business data moves between apps.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#50667c" stroke-width="1.5"/></marker><style>text{font-family:Segoe UI,Arial,sans-serif;fill:#183044}.label{font-size:16px;fill:#65788a}.small{font-size:14px;fill:#65788a}.heading{font-size:24px;font-weight:650}.eyebrow{font-size:13px;letter-spacing:2px;font-weight:650}.body{font-size:17px}.line{fill:none;stroke:#50667c;stroke-width:2;marker-end:url(#arrow)}.dash{stroke-dasharray:7 6}.mono{font-family:Consolas,monospace;font-size:14px}</style></defs>
+<rect width="1440" height="1060" fill="#f3f6fa"/>
+<rect width="1440" height="155" fill="#132938"/>
+<text x="55" y="43" class="eyebrow" style="fill:#83c8c1">MERIDIAN GROUP / SSO ARCHITECTURE</text>
+<text x="55" y="91" font-size="38" font-weight="650" style="fill:white">One identity. Independent workspaces.</text>
+<text x="55" y="124" font-size="18" style="fill:#b6c9d6">OpenID Connect · Authorization Code + PKCE (S256) · .NET 10 + OpenIddict</text>
+<rect x="510" y="185" width="420" height="100" rx="14" fill="white" stroke="#cad8e5"/>
+<text x="720" y="224" text-anchor="middle" class="heading">User’s browser</text>
+<text x="720" y="254" text-anchor="middle" class="label">Redirects + three independent HttpOnly cookies</text>
+<path d="M570 285L570 321L255 321L255 375" class="line"/>
+<path d="M870 285L870 321L1185 321L1185 375" class="line"/>
+<path d="M720 285L720 375" class="line"/>
+<text x="265" y="312" class="small">1. Open Atlas and choose sign-in</text>
+<text x="899" y="312" class="small">4. Open Beacon and continue</text>
+<text x="738" y="343" class="small">2. Sign in once</text>
+<rect x="45" y="360" width="420" height="550" rx="18" fill="#e9f6f3" stroke="#79b6ab" stroke-dasharray="8 6"/>
+<text x="70" y="396" class="eyebrow" style="fill:#087f75">ATLAS TRUST BOUNDARY</text>
+<rect x="70" y="415" width="370" height="234" rx="12" fill="white" stroke="#bedbd5"/>
+<rect x="91" y="437" width="41" height="41" rx="10" fill="#087f75"/><text x="111" y="465" fill="white" font-size="25" text-anchor="middle" style="fill:white">A</text>
+<text x="148" y="466" class="heading">Atlas Projects</text>
+<text x="91" y="504" class="body">ASP.NET Core Razor Pages</text>
+<text x="91" y="534" class="mono">client_id: atlas / localhost:5101</text>
+<text x="91" y="565" class="label">Project create + list, scoped to subject</text>
+<line x1="91" y1="584" x2="419" y2="584" stroke="#e1e9ee"/>
+<text x="91" y="611" class="small">.Atlas.Session · separate data protection keys</text>
+<path d="M255 649L255 715" class="line"/>
+<text x="272" y="688" class="small">Only Atlas reads/writes</text>
+<rect x="91" y="733" width="328" height="116" rx="12" fill="white" stroke="#bedbd5"/>
+<text x="255" y="775" class="heading" text-anchor="middle">atlas.db</text>
+<text x="255" y="808" class="label" text-anchor="middle">Projects + OwnerSubject</text>
+<text x="255" y="884" class="small" text-anchor="middle">No Beacon entities or database connection</text>
+<rect x="510" y="360" width="420" height="550" rx="18" fill="#eaf0fb" stroke="#8faadc" stroke-dasharray="8 6"/>
+<text x="535" y="396" class="eyebrow" style="fill:#285ac0">CENTRAL IDENTITY TRUST BOUNDARY</text>
+<rect x="535" y="415" width="370" height="234" rx="12" fill="white" stroke="#c4d4ee"/>
+<rect x="556" y="437" width="41" height="41" rx="10" fill="#285ac0"/><text x="577" y="465" font-size="25" text-anchor="middle" style="fill:white">M</text>
+<text x="614" y="466" class="heading">Meridian Identity</text>
+<text x="556" y="504" class="body">ASP.NET Core Identity + OpenIddict</text>
+<text x="556" y="534" class="mono">issuer: http://localhost:5100/</text>
+<text x="556" y="565" class="label">3 / 5. Issue a code for the requesting app</text>
+<line x1="556" y1="584" x2="884" y2="584" stroke="#e1e9ee"/>
+<text x="556" y="611" class="small">.Meridian.Identity · central SSO session</text>
+<path d="M720 649L720 715" class="line"/>
+<text x="737" y="688" class="small">Identity data only</text>
+<rect x="556" y="733" width="328" height="116" rx="12" fill="white" stroke="#c4d4ee"/>
+<text x="720" y="775" class="heading" text-anchor="middle">identity.db</text>
+<text x="720" y="805" class="label" text-anchor="middle">Users · hashed passwords · clients</text>
+<text x="720" y="829" class="small" text-anchor="middle">Authorizations + single-use code records</text>
+<text x="720" y="884" class="small" text-anchor="middle">No projects or benefit claims in tokens</text>
+<rect x="975" y="360" width="420" height="550" rx="18" fill="#f0edfa" stroke="#b0a2d9" stroke-dasharray="8 6"/>
+<text x="1000" y="396" class="eyebrow" style="fill:#6653b4">BEACON TRUST BOUNDARY</text>
+<rect x="1000" y="415" width="370" height="234" rx="12" fill="white" stroke="#d6ceeb"/>
+<rect x="1021" y="437" width="41" height="41" rx="10" fill="#6653b4"/><text x="1041" y="465" font-size="25" text-anchor="middle" style="fill:white">B</text>
+<text x="1078" y="466" class="heading">Beacon Benefits</text>
+<text x="1021" y="504" class="body">ASP.NET Core Razor Pages</text>
+<text x="1021" y="534" class="mono">client_id: beacon / localhost:5102</text>
+<text x="1021" y="565" class="label">Benefit claims, scoped to subject</text>
+<line x1="1021" y1="584" x2="1349" y2="584" stroke="#e1e9ee"/>
+<text x="1021" y="611" class="small">.Beacon.Session · separate protection keys</text>
+<path d="M1185 649L1185 715" class="line"/>
+<text x="1202" y="688" class="small">Only Beacon</text>
+<rect x="1021" y="733" width="328" height="116" rx="12" fill="white" stroke="#d6ceeb"/>
+<text x="1185" y="775" class="heading" text-anchor="middle">beacon.db</text>
+<text x="1185" y="808" class="label" text-anchor="middle">Benefit claims + OwnerSubject</text>
+<text x="1185" y="884" class="small" text-anchor="middle">No Atlas entities or database connection</text>
+<path d="M440 631L490 631L490 712L535 712" class="line dash"/>
+<path d="M1000 631L950 631L950 712L905 712" class="line dash"/>
+<rect x="45" y="940" width="1350" height="87" rx="12" fill="white" stroke="#d4dfe8"/>
+<text x="70" y="972" class="body" font-weight="650">Back channel: each app redeems its own one-time code + verifier + client secret at /connect/token.</text>
+<text x="70" y="1002" class="label">Same trusted (issuer, subject). Different client audiences, cookies, keys, schemas and app sessions. No app-to-app API calls.</text>
+</svg>

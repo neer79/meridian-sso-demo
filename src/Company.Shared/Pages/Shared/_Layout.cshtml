@@ -1,0 +1,29 @@
+@using Company.Shared
+@inject Brand Brand
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · @Brand.Name</title>
+    <link rel="stylesheet" href="/_content/Company.Shared/site.css" />
+</head>
+<body class="@Brand.Theme">
+<div class="shell">
+    <aside class="sidebar">
+        <a class="wordmark" href="/"><span class="brand-icon">@Brand.Initial</span><span>@Brand.Name<small>@Brand.Area</small></span></a>
+        <div class="nav-label">WORKSPACE</div>
+        <a class="nav-item active" href="/">Overview</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {<a class="nav-item" href="/Session">Your session</a>}
+        <div class="company-switch"><div class="nav-label">MERIDIAN GROUP</div><p>One identity.<br />Independent workspaces.</p><a href="@Brand.OtherUrl">Open @Brand.OtherName <span class="external">↗</span></a></div>
+        <div class="sidebar-bottom">Connected through<br /><strong>Meridian Identity</strong></div>
+    </aside>
+    <div class="main-shell">
+        <header class="topbar"><span>Meridian Group <span class="divider">/</span> @Brand.Area</span><span class="environment">LOCAL DEMO</span></header>
+        <main id="main">@RenderBody()</main>
+        <footer>Shared sign-in. Separate data. <span>@Brand.Name · Meridian Group</span></footer>
+    </div>
+</div>
+</body>
+</html>

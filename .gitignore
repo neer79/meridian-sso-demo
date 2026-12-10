@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/App_Data/
+**/TestResults/
+.vs/
+.idea/
+*.user
+*.log
+*.pfx
+*.pem
+.env
