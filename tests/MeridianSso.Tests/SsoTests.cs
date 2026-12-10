@@ -13,6 +13,10 @@ public sealed class SsoTests(DemoFixture fixture) : IClassFixture<DemoFixture>
     private const string Identity = "http://localhost:5100";
     private static string App(int port) => $"http://localhost:{port}";
     private static string Token(string html) => WebUtility.HtmlDecode(Regex.Match(html, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value);
+    private static Dictionary<string, string> HiddenFields(string html) => Regex.Matches(html, "<input[^>]+>")
+        .Where(input => input.Value.Contains("type=\"hidden\""))
+        .ToDictionary(input => WebUtility.HtmlDecode(Regex.Match(input.Value, "name=\"([^\"]+)\"").Groups[1].Value),
+            input => WebUtility.HtmlDecode(Regex.Match(input.Value, "value=\"([^\"]*)\"").Groups[1].Value));
     private static string QueryValue(Uri uri, string key) => uri.Query.TrimStart('?').Split('&').Select(p => p.Split('=', 2))
         .Where(p => p[0] == key).Select(p => Uri.UnescapeDataString(p[1].Replace('+', ' '))).Single();
 
@@ -141,7 +145,7 @@ public sealed class SsoTests(DemoFixture fixture) : IClassFixture<DemoFixture>
         var confirmation = await browser.PostAsync(App(5101) + "/account/end-sso", new FormUrlEncodedContent(new Dictionary<string, string> { ["__RequestVerificationToken"] = Token(page) }));
         Assert.Equal("/connect/endsession", confirmation.RequestMessage!.RequestUri!.AbsolutePath);
         var html = await confirmation.Content.ReadAsStringAsync();
-        var signedOut = await browser.PostAsync(confirmation.RequestMessage.RequestUri, new FormUrlEncodedContent(new Dictionary<string, string> { ["__RequestVerificationToken"] = Token(html) }));
+        var signedOut = await browser.PostAsync(Identity + "/connect/endsession", new FormUrlEncodedContent(HiddenFields(html)));
         Assert.Equal(5101, signedOut.RequestMessage!.RequestUri!.Port);
         Assert.Equal("/Login", signedOut.RequestMessage.RequestUri.AbsolutePath);
         Assert.Equal(HttpStatusCode.Unauthorized, (await browser.GetAsync(App(5101) + "/api/me")).StatusCode);

@@ -1,4 +1,20 @@
 @page "/connect/endsession"
 @model IdentityHost.Pages.EndSessionModel
 @{ ViewData["Title"] = "End sign-in"; }
-<section class="card identity-home"><div class="eyebrow">MERIDIAN IDENTITY</div><h1>End your Meridian session?</h1><p>You’ll need your password the next time an app requests a new sign-in. Other apps with an existing local session stay signed in until they expire or you sign out there.</p><form method="post" action="@($"{Request.Path}{Request.QueryString}")">@Html.AntiForgeryToken()<button class="button primary" type="submit">Confirm sign out</button></form></section>
+<section class="card identity-home">
+    <div class="eyebrow">MERIDIAN IDENTITY</div>
+    <h1>End your Meridian session?</h1>
+    <p>You’ll need your password the next time an app requests a new sign-in. Other apps with an existing local session stay signed in until they expire or you sign out there.</p>
+    <form method="post" action="/connect/endsession">
+        @Html.AntiForgeryToken()
+        @* OpenIddict reads POST protocol parameters from the form, not the query string. *@
+        @foreach (var parameter in Request.Query.Where(p => p.Key != "__RequestVerificationToken"))
+        {
+            foreach (var value in parameter.Value)
+            {
+                <input type="hidden" name="@parameter.Key" value="@value" />
+            }
+        }
+        <button class="button primary" type="submit">Confirm sign out</button>
+    </form>
+</section>
