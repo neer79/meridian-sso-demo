@@ -18,7 +18,7 @@ This is a runnable assessment demo, not a production identity product. All hosts
 | Demo choice | Production replacement |
 |---|---|
 | `http://localhost:5100..5102`; SecurePolicy SameAsRequest; metadata HTTPS check relaxed | Distinct HTTPS company domains, TLS on all hops, Secure cookies (prefer `__Host-`), HSTS; remove transport overrides |
-| Credentials printed in demo UI and development client secrets in source | Remove seeded users and known secrets; use independently rotated secrets or private-key JWT client authentication; vault-backed secrets |
+| Disposable demo credentials documented in the README and development client secrets in source | Remove seeded users and known secrets; use independently rotated secrets or private-key JWT client authentication; vault-backed secrets |
 | Ephemeral IdP signing/encryption keys | Persisted, protected keys/certificates with documented rotation, recovery and JWKS overlap |
 | Data Protection keys as local files | Protect keys at rest; isolated service identities/key stores, least-privilege ACLs and durable key management |
 | Three databases under one developer OS account | Separate database users, network restrictions, service accounts, backups, encryption and audited authorization |

@@ -100,4 +100,4 @@ scripts/             Windows and Bash launchers
 
 Runtime databases, logs, keys and build artifacts are ignored and excluded from the source submission. Data persists across normal demo restarts. To reset it, stop the hosts and remove the specific host's `App_Data` folder; see the walkthrough for details.
 
-The repository is private for assessment review. Grant assessors access through the repository's collaborator settings, then send the repository link. A source ZIP is also provided as an alternative submission.
+The repository is temporarily public for assessment review, with a return to private access scheduled for **13 December 2026 at 3:40 PM IST**. During the public review window, no GitHub account is needed to browse the source or use **Code → Download ZIP**. After private access is restored, repository access requires an accepted collaborator invitation and a GitHub account. Downloaded source copies remain available to their recipients.
