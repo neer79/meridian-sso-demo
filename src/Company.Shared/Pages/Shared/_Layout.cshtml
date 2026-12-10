@@ -14,7 +14,7 @@
         <a class="wordmark" href="/"><span class="brand-icon">@Brand.Initial</span><span>@Brand.Name<small>@Brand.Area</small></span></a>
         <div class="nav-label">WORKSPACE</div>
         <a class="nav-item active" href="/">Overview</a>
-        @if (User.Identity?.IsAuthenticated == true)
+        @if (User.Identity?.IsAuthenticated == true && Brand.ClientId != "meridian-identity")
         {<a class="nav-item" href="/Session">Your session</a>}
         <div class="company-switch"><div class="nav-label">MERIDIAN GROUP</div><p>One identity.<br />Independent workspaces.</p><a href="@Brand.OtherUrl">Open @Brand.OtherName <span class="external">↗</span></a></div>
         <div class="sidebar-bottom">Connected through<br /><strong>Meridian Identity</strong></div>

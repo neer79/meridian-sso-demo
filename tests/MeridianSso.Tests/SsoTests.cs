@@ -141,7 +141,9 @@ public sealed class SsoTests(DemoFixture fixture) : IClassFixture<DemoFixture>
         var confirmation = await browser.PostAsync(App(5101) + "/account/end-sso", new FormUrlEncodedContent(new Dictionary<string, string> { ["__RequestVerificationToken"] = Token(page) }));
         Assert.Equal("/connect/endsession", confirmation.RequestMessage!.RequestUri!.AbsolutePath);
         var html = await confirmation.Content.ReadAsStringAsync();
-        await browser.PostAsync(confirmation.RequestMessage.RequestUri, new FormUrlEncodedContent(new Dictionary<string, string> { ["__RequestVerificationToken"] = Token(html) }));
+        var signedOut = await browser.PostAsync(confirmation.RequestMessage.RequestUri, new FormUrlEncodedContent(new Dictionary<string, string> { ["__RequestVerificationToken"] = Token(html) }));
+        Assert.Equal(5101, signedOut.RequestMessage!.RequestUri!.Port);
+        Assert.Equal("/Login", signedOut.RequestMessage.RequestUri.AbsolutePath);
         Assert.Equal(HttpStatusCode.Unauthorized, (await browser.GetAsync(App(5101) + "/api/me")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await browser.GetAsync(App(5102) + "/api/me")).StatusCode);
         var nextLogin = await browser.GetAsync(App(5101) + "/account/login");
